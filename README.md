@@ -57,6 +57,7 @@ scan app photoshop.exe      → check application requirements
 fix app photoshop.exe       → show what's missing + fix links
 fix error msvcp140.dll      → common DLL fix
 list apps                   → 18 supported applications
+check cli tools             → support other cli tools
 ```
 
 **31 Supported Applications** — Adobe Photoshop, Premiere Pro, Illustrator,
@@ -218,32 +219,29 @@ hridaya-os/
 
 ## 🗺️ Roadmap — v7.x.0 Evolution
 
-### ✅ v7.1.0 — Software-Level Spooler & Peripheral Fixes 
-Adds safe software-level repairs to clear stuck `.SHD`/`.SPL` print spool files, restart the Print Spooler service, and software-reset problematic PnP peripheral devices by `InstanceId`.
-
---- 
-
-### ✅ v7.2.0 — Modern Game Engine & Emerging Stack Scaffolding (Current Version)
-Expands `scaffolder.js` with ready-to-run starter templates for modern indie/web game development (**Phaser 3**, **Three.js + Vite**, **Kaboom/Kaplay**, **Godot 4 GDScript starter**) alongside emerging AI/full-stack templates (**MCP Server**, **TanStack Start**, **FastAPI + LangGraph**).
+### ✅ v7.4.0 — App Readiness, PATH & CLI Tool Diagnostics (Current Version)
+Cuts setup and debugging friction with focused checks across installed apps, `PATH`, and cloud/container CLIs:
+- **App Readiness & Error Fixes** — Checks ready, needs-attention, and missing apps (`whatAppsCanIRun()`), merges `7zip` (`7z.dll`) cleanly, and supports `.dll` plus general error fix lookups.
+- **Broader `PATH` & CLI Tool Checks** — Checks `aws`, `az`, `gcloud`, and `kubectl` (`checkCliTools()`) across `PATH` and known install folders, flagging off-`PATH` tools that only need a `PATH` update and a new terminal.
+- **Parser & Help Menu Access** — Adds `parser.js` matching and a **Find CLI Tools** (`check cli tools`) option right alongside **List Apps** (`list apps`).
 
 ---
 
-### 🎯 v7.3.0 — Exact Game DLL & Runtime Error Mapper (GTA 6 & Classic Titles)
-Maps exact missing/corrupted `.dll` and runtime errors across modern AAA titles (such as **GTA 6** and contemporary engines) and classic PC games so users get the exact official fix instead of wasting time searching random forums or risky DLL sites:
-* **Visual C++ Redistributable (`vcruntime140.dll`, `vcruntime140_1.dll`, `msvcp140.dll`, `msvcp140_1.dll`)** — Maps to official Microsoft Visual C++ Redistributable (x64 & x86) repair/install guidance.
-* **DirectX 11 / 12 & DXGI (`d3d12.dll`, `d3d11.dll`, `dxgi.dll`, `d3dcompiler_47.dll`)** — Maps to Windows Update, GPU driver checks, and system file checks (`sfc /scannow`) rather than fake standalone "DirectX 12" downloads.
-* **Legacy DirectX 9 / XInput (`d3dx9_43.dll`, `xinput1_3.dll`, `xinput1_4.dll`, `d3dcompiler_43.dll`)** — Maps to the official DirectX End-User Runtime installer for older games.
-* **Clear Fix Guidance** — Explains *why* the error happens, which official runtime package fixes it, and why users should avoid copying random `.dll` files from untrusted sites.
+### 🔐 v7.5.0 — Security & Privacy Hardening (Planned)
+Protects user data, local diagnostics, and repository releases from accidental leaks or risky commands:
+- **Privacy & Secret Guardrails** — Strips or blocks personal identifiers, local tokens, and sensitive environment values before logging or sharing diagnostic output.
+- **Safe Command & Permission Checks** — Warns before running elevated, destructive, or network-facing checks and verifies file/folder permissions cleanly.
+- **Release & Dependency Hygiene** — Keeps public scripts, packages, and diagnostic summaries free of hardcoded credentials or unsafe defaults.
 
 ---
 
-### 🩹 v7.4.0 — Pain-Remover & One-Shot Diagnostic Triage
-Eliminates everyday terminal and PC setup friction so users go straight from an error message to a working fix:
-* **Plain-English Error Triage** — Translates cryptic launch errors, missing runtime prompts, and service/permission blocks into clear next steps without jargon.
-* **Safe Verification & Repair Flow** — Guides users through official runtime repairs, game file verification, and safe system checks step by step.
-* **Zero-Fluff Actionable Output** — Highlights the exact command or official installer needed first so users don't lose hours guessing.
+### 🧩 v7.6.0 — Driver & Hardware Diagnostics (Planned)
+Expands Windows driver and device checks so users can spot stale drivers, conflicts, or missing hardware support fast:
+- **GPU, USB & PnP Driver Checks** — Builds on `checkGPUDrivers()` and Windows device/PnP checks to flag outdated, missing, or misbehaving drivers.
+- **Device-to-Fix Mapping** — Connects driver errors and hardware symptoms to official vendor driver pages and safe troubleshooting steps.
+- **Parser & Help Menu Integration** — Adds natural-language matchers and quick help menu entries for security and driver diagnostics.
 
---- 
+ --- 
 
 ## ⭐ Support Hridaya OS
 
