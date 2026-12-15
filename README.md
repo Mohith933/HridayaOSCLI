@@ -219,29 +219,29 @@ hridaya-os/
 
 ## 🗺️ Roadmap — v7.x.0 Evolution
 
-### ✅ v7.4.0 — App Readiness, PATH & CLI Tool Diagnostics (Current Version)
-Cuts setup and debugging friction with focused checks across installed apps, `PATH`, and cloud/container CLIs:
-- **App Readiness & Error Fixes** — Checks ready, needs-attention, and missing apps (`whatAppsCanIRun()`), merges `7zip` (`7z.dll`) cleanly, and supports `.dll` plus general error fix lookups.
-- **Broader `PATH` & CLI Tool Checks** — Checks `aws`, `az`, `gcloud`, and `kubectl` (`checkCliTools()`) across `PATH` and known install folders, flagging off-`PATH` tools that only need a `PATH` update and a new terminal.
-- **Parser & Help Menu Access** — Adds `parser.js` matching and a **Find CLI Tools** (`check cli tools`) option right alongside **List Apps** (`list apps`).
+### ✅ v7.6.0 — Driver & Hardware Diagnostics
+Adds fast checks and quick repairs for printers, audio, Bluetooth, USB/peripherals, and error-state PnP devices:
+- **Hardware & Spooler Checks** — Inspects printers/spooler (`check printers`), audio service (`check audio`), Bluetooth (`check bluetooth`), and USB/peripherals (`check peripherals`).
+- **One-Command Spooler & Peripheral Fixes** — Clears stuck spool jobs and restarts Print Spooler (`fix print spooler`) and resets error-state peripherals safely (`fix peripherals`).
+- **Clean Error Handling** — Catches permission/elevation issues and reports clear single-line status messages without raw trace clutter.
 
 ---
 
-### 🔐 v7.5.0 — Security & Privacy Hardening (Planned)
-Protects user data, local diagnostics, and repository releases from accidental leaks or risky commands:
-- **Privacy & Secret Guardrails** — Strips or blocks personal identifiers, local tokens, and sensitive environment values before logging or sharing diagnostic output.
-- **Safe Command & Permission Checks** — Warns before running elevated, destructive, or network-facing checks and verifies file/folder permissions cleanly.
-- **Release & Dependency Hygiene** — Keeps public scripts, packages, and diagnostic summaries free of hardcoded credentials or unsafe defaults.
+### ✅ v7.7.0 — File Management Polish (Current Version)
+Keeps file and folder operations fast, predictable, and safe against locked or heavy directories:
+- **Safer Recursive Scans (`searchFile` & `countFiles`)** — Skips heavy folders like `node_modules` and `.git` and handles permission errors cleanly instead of aborting.
+- **Core File & Archive Flow** — Keeps create, rename, copy, move, `smartArrange`, hidden file toggles, and `zipItem`/`unzipItem` simple and reliable.
+- **Clean Error Handling** — Returns clear status feedback without crashing on missing or restricted paths.
 
 ---
 
-### 🧩 v7.6.0 — Driver & Hardware Diagnostics (Planned)
-Expands Windows driver and device checks so users can spot stale drivers, conflicts, or missing hardware support fast:
-- **GPU, USB & PnP Driver Checks** — Builds on `checkGPUDrivers()` and Windows device/PnP checks to flag outdated, missing, or misbehaving drivers.
-- **Device-to-Fix Mapping** — Connects driver errors and hardware symptoms to official vendor driver pages and safe troubleshooting steps.
-- **Parser & Help Menu Integration** — Adds natural-language matchers and quick help menu entries for security and driver diagnostics.
+### 🧠 v7.9.0 — Memory Diagnostics & Guardrails (Coming Soon)
+Sharpens RAM monitoring, process inspection, and active usage alerts:
+- **Accurate Process Grouping (`listProcess`)** — Sums memory per process and formats readable sizes alongside instance counts.
+- **RAM Insights & Alerts** — Retains `showMemoryUsage`, `getMemoryHogs`, `compareMemory`, `startRamWarning`, and `showMemoryHistory` with low overhead.
+- **Safer Process Controls** — Keeps protected system processes guarded when inspecting or terminating tasks.
 
- --- 
+---
 
 ## ⭐ Support Hridaya OS
 
