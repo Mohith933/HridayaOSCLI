@@ -219,27 +219,27 @@ hridaya-os/
 
 ## 🗺️ Roadmap — v7.x.0 Evolution
 
-### ✅ v7.6.0 — Driver & Hardware Diagnostics
-Adds fast checks and quick repairs for printers, audio, Bluetooth, USB/peripherals, and error-state PnP devices:
-- **Hardware & Spooler Checks** — Inspects printers/spooler (`check printers`), audio service (`check audio`), Bluetooth (`check bluetooth`), and USB/peripherals (`check peripherals`).
-- **One-Command Spooler & Peripheral Fixes** — Clears stuck spool jobs and restarts Print Spooler (`fix print spooler`) and resets error-state peripherals safely (`fix peripherals`).
-- **Clean Error Handling** — Catches permission/elevation issues and reports clear single-line status messages without raw trace clutter.
-
----
-
-### ✅ v7.7.0 — File Management Polish (Current Version)
-Keeps file and folder operations fast, predictable, and safe against locked or heavy directories:
-- **Safer Recursive Scans (`searchFile` & `countFiles`)** — Skips heavy folders like `node_modules` and `.git` and handles permission errors cleanly instead of aborting.
-- **Core File & Archive Flow** — Keeps create, rename, copy, move, `smartArrange`, hidden file toggles, and `zipItem`/`unzipItem` simple and reliable.
-- **Clean Error Handling** — Returns clear status feedback without crashing on missing or restricted paths.
-
----
-
-### 🧠 v7.9.0 — Memory Diagnostics & Guardrails (Coming Soon)
-Sharpens RAM monitoring, process inspection, and active usage alerts:
-- **Accurate Process Grouping (`listProcess`)** — Sums memory per process and formats readable sizes alongside instance counts.
+### ✅ v7.8.0 — Memory Diagnostics & Guardrails 
+Sharpens RAM monitoring, process inspection, and active usage alerts without adding bloat:
+- **Accurate Process Grouping (`listProcess`)** — Sums memory per process, sorts heaviest groups first, and formats readable sizes alongside instance counts.
 - **RAM Insights & Alerts** — Retains `showMemoryUsage`, `getMemoryHogs`, `compareMemory`, `startRamWarning`, and `showMemoryHistory` with low overhead.
-- **Safer Process Controls** — Keeps protected system processes guarded when inspecting or terminating tasks.
+- **Safer Process Controls** — Keeps protected system processes guarded and targets PIDs cleanly when terminating heavy tasks.
+
+---
+
+### ✅ v7.9.0 — Disk & Storage Insights (Current Version)
+Improves storage scans, cleanup helpers, and drive history tracking with safe fallbacks:
+- **Safer Folder & Duplicate Scans** — Escapes paths passed to PowerShell in `findLargestFolders` and keeps `findDuplicates` output clean for CLI callers.
+- **Storage Cleanup & History** — Maintains disk bars, temp/Recycle Bin cleanup, large-file scans, and disk history snapshots with clear fallbacks.
+- **Read-Only Report Export** — Saves readable disk reports without disrupting normal terminal usage.
+
+---
+
+### 📦 v7.10.0 — App Scan Accuracy & Clean Detection
+Fixes duplicate app entries and removes legacy `wmic` calls from installed-app scanning:
+- **Deduplicated Installed Apps** — Removes duplicate app listings in installed-app scans so each app appears once cleanly.
+- **No `wmic` in Real App Scans** — Replaces legacy `wmic` commands with PowerShell/registry lookups to stop runtime warnings and errors.
+- **Clean, Reliable Output** — Keeps app detection fast, readable, and safe on modern Windows versions.
 
 ---
 
