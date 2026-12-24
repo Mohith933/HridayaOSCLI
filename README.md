@@ -133,6 +133,7 @@ delete the folder named old
 copy file notes.txt to backup/notes.txt
 move folder work to archive/work
 arrange my files                     → auto sorts images, videos, code
+back to normal                       → restore back images, videos, code
 create 3 folders named a, b, c
 read the file notes.txt
 write Hello World to notes.txt
@@ -219,15 +220,7 @@ hridaya-os/
 
 ## 🗺️ Roadmap — v7.x.0 Evolution
 
-### ✅ v7.8.0 — Memory Diagnostics & Guardrails 
-Sharpens RAM monitoring, process inspection, and active usage alerts without adding bloat:
-- **Accurate Process Grouping (`listProcess`)** — Sums memory per process, sorts heaviest groups first, and formats readable sizes alongside instance counts.
-- **RAM Insights & Alerts** — Retains `showMemoryUsage`, `getMemoryHogs`, `compareMemory`, `startRamWarning`, and `showMemoryHistory` with low overhead.
-- **Safer Process Controls** — Keeps protected system processes guarded and targets PIDs cleanly when terminating heavy tasks.
-
----
-
-### ✅ v7.9.0 — Disk & Storage Insights (Current Version)
+### ✅ v7.9.0 — Disk & Storage Insights 
 Improves storage scans, cleanup helpers, and drive history tracking with safe fallbacks:
 - **Safer Folder & Duplicate Scans** — Escapes paths passed to PowerShell in `findLargestFolders` and keeps `findDuplicates` output clean for CLI callers.
 - **Storage Cleanup & History** — Maintains disk bars, temp/Recycle Bin cleanup, large-file scans, and disk history snapshots with clear fallbacks.
@@ -235,11 +228,27 @@ Improves storage scans, cleanup helpers, and drive history tracking with safe fa
 
 ---
 
-### 📦 v7.10.0 — App Scan Accuracy & Clean Detection
+### ✅ v7.10.0 — App Scan Accuracy & File Management polish (Current Version)
 Fixes duplicate app entries and removes legacy `wmic` calls from installed-app scanning:
 - **Deduplicated Installed Apps** — Removes duplicate app listings in installed-app scans so each app appears once cleanly.
 - **No `wmic` in Real App Scans** — Replaces legacy `wmic` commands with PowerShell/registry lookups to stop runtime warnings and errors.
 - **Clean, Reliable Output** — Keeps app detection fast, readable, and safe on modern Windows versions.
+- **Added Undo Smart Arrage** - Back to Normal your Smart Arrage Folders.
+
+---
+
+### 🚀 v7.11.0 — Multi-Platform: Windows, Mac & Linux (Coming Soon)
+Brings core Hridaya OS CLI features to Mac and Linux, Windows stays first:
+- **File on Mac & Linux** — Create, search, hide, smart arrange and undo arrange work on all 3 OS.
+- **Disk & Memory Everywhere** — No `wmic`, disk and memory check work on Windows, Mac and Linux.
+
+---
+
+### 🚀 v7.12.0 — Multi-Platform Continuation & Safe Operations
+Adds OS-native security checks:
+- **Security on Mac & Linux** — Windows Defender, Mac Gatekeeper + FileVault, Linux AppArmor + Firewall.
+- **Safe Move & Open** — Fixes cross-drive move errors and file-open quote issues.
+- **Game & Apps Stay Windows** — DirectX game scan and `.exe` app scan remain Windows-only for now.
 
 ---
 
