@@ -713,6 +713,76 @@
       color: var(--soft);
     }
 
+    .pro-banner {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  margin-top: 2rem;
+   margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pro-badge {
+  background: var(--pink-lt);
+  color: var(--pink);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+}
+
+.pro-title {
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.pro-pricing {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--soft);
+}
+
+.pro-notify-btn {
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: 100px;
+  padding: 0.6rem 1.3rem;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.pro-notify-btn:hover {
+  background: var(--pink);
+}
+
+.pro-notify-msg {
+  width: 100%;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.price {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.pro-pricing {
+  font-family: var(--sans);
+  font-weight: 700;
+}
     @media(max-width:1024px) {
       .cmd-grid {
         grid-template-columns: 1fr 1fr;
@@ -768,7 +838,7 @@
   </nav>
 
   <section class="hero">
-    <div class="hero-badge">🌸 v7.10.0 — Driver Diagnostics & Software Repairs Live!</div>
+    <div class="hero-badge">🌸 v7.11.0 — Driver Diagnostics & Software Repairs Live!</div>
     <h1>Stop memorizing<br /><span class="highlight">computer commands.</span></h1>
     <p class="hero-tagline">Hridaya OS lets you talk to your computer in plain English — manage files, memory, disks,
       games, applications, scaffolding, security audits, and real-world hardware diagnostics just by saying what you want.</p>
@@ -797,7 +867,7 @@
 
   <div class="stats">
     <div class="stat-item">
-      <div class="stat-num">12.5k+</div>
+      <div class="stat-num">13.3k+</div>
       <div class="stat-label">npm Downloads</div>
     </div>
     <div class="stat-item">
@@ -886,13 +956,13 @@
           <div class="dot dr"></div>
           <div class="dot dy"></div>
           <div class="dot dg"></div>
-          <div class="t-title">hridaya-os — terminal — v7.10.0</div>
+          <div class="t-title">hridaya-os — terminal — v7.11.0</div>
         </div>
         <div class="t-body">
           <span class="t-line t-banner">
             ╔══════════════════════════════════════════════╗
             ║         🌸 H R I D A Y A O S 🌸             ║
-            ║          Human-Friendly CLI v7.10             ║
+            ║          Human-Friendly CLI v7.11             ║
             ║   Just talk naturally — no strict commands   ║
             ╚══════════════════════════════════════════════╝
           </span>
@@ -931,6 +1001,21 @@
     </div>
   </section>
 
+ <section class="price" id="price">
+  <div class="pro-banner">
+    <div class="pro-badge">🔒 Hridaya Pro</div>
+    <div class="pro-title">Coming Soon — February 2027</div>
+    <div class="pro-pricing">
+      <span>Free (₹0)</span>
+      <span>•</span>
+      <span>₹249/month</span>
+      <span>•</span>
+      <span>₹2,499/year (2 Months Free)</span>
+    </div>
+    <button class="pro-notify-btn" type="button" onclick="notifyPro(this)">Notify Me</button>
+    <span class="pro-notify-msg" id="pro-msg"></span>
+  </div>
+</section>
   <section class="commands" id="commands">
   <div class="commands-inner">
     <span class="section-tag">All commands</span>
@@ -1167,7 +1252,7 @@
 </section>
 
   <section class="cta">
-    <h2>Ready to try Hridaya OS v7.10.0?</h2>
+    <h2>Ready to try Hridaya OS v7.11.0?</h2>
     <p>Free forever. Works on Windows, Mac, Linux and Android. No account needed.</p>
     <div class="cta-boxes">
       <div class="cta-box">
@@ -1196,6 +1281,11 @@
         setTimeout(() => btn.textContent = 'Copy', 2000);
       });
     }
+    function notifyPro(btn) {
+  const msg = document.getElementById("pro-msg");
+  btn.textContent = "✓ Notified";
+  msg.textContent = "We'll let you know when Hridaya Pro launches in February 2027.";
+}
     function copyCta(btn) {
       navigator.clipboard.writeText('npm install -g hridaya-os').then(() => {
         document.getElementById('cta-note').textContent = '✓ Copied! Paste it in your terminal and hit Enter.';
